@@ -225,6 +225,7 @@ export default function Portfolio() {
 
           <div className="nav-links">
             <a href="#projetos">Projetos</a>
+            <a href="#interesses">Interesses</a>
             <a href="#sobre">Sobre</a>
             <a href="#contato">Contato</a>
           </div>
@@ -314,6 +315,50 @@ export default function Portfolio() {
               <span>{String(projects.length).padStart(2, '0')} projetos selecionados</span>
               <span>Mais a caminho <span className="foot-arrow">↗</span></span>
             </div>
+
+            <section className="interests" id="interesses" aria-labelledby="interests-title">
+              <div className="interests-heading">
+                <div>
+                  <div className="eyebrow section-eyebrow">PRÓXIMOS PASSOS</div>
+                  <h2 id="interests-title">Áreas de <em>interesse.</em></h2>
+                </div>
+                <p>
+                  Temas que estou explorando para fortalecer minha base e
+                  construir serviços cada vez melhores.
+                </p>
+              </div>
+              <div className="interest-grid">
+                <article className="interest-card">
+                  <span className="interest-number">01</span>
+                  <h3>APIs REST e integração</h3>
+                  <p>Contratos, comunicação entre serviços e desenho de APIs claras.</p>
+                </article>
+                <article className="interest-card">
+                  <span className="interest-number">02</span>
+                  <h3>Spring e arquitetura backend</h3>
+                  <p>Organização de aplicações Java, regras de negócio e boas práticas.</p>
+                </article>
+                <article className="interest-card">
+                  <span className="interest-number">03</span>
+                  <h3>Dados e persistência</h3>
+                  <p>Modelagem relacional, SQL e uso de PostgreSQL em aplicações.</p>
+                </article>
+                <article className="interest-card">
+                  <span className="interest-number">04</span>
+                  <h3>Testes e qualidade</h3>
+                  <p>Testes automatizados e validações para entregar software confiável.</p>
+                </article>
+                <article className="interest-card">
+                  <span className="interest-number">05</span>
+                  <h3>Cloud e containers</h3>
+                  <p>Fundamentos de AWS e Docker para executar e publicar aplicações.</p>
+                </article>
+                <article className="interest-card interest-card-note">
+                  <JavaMascot />
+                  <p>Aprender, praticar e evoluir um projeto de cada vez.</p>
+                </article>
+              </div>
+            </section>
           </div>
         </section>
 
