@@ -136,98 +136,6 @@ a:focus-visible {
   transform: translateY(-2px);
 }
 
-/* Expande a página com uma trilha visual para os temas em estudo. */
-.interests {
-  margin-top: 76px;
-  padding: 42px;
-  border: 1px solid #d6e5f0;
-  border-radius: 12px;
-  background: linear-gradient(135deg, #f5faff, #edf5fb);
-}
-
-.interests-heading {
-  display: flex;
-  align-items: end;
-  justify-content: space-between;
-  gap: 24px;
-  margin-bottom: 26px;
-}
-
-.interests-heading h2 {
-  margin: 14px 0 0;
-  font-size: 38px;
-  line-height: 1.08;
-  letter-spacing: -.055em;
-}
-
-.interests-heading h2 em {
-  color: var(--accent);
-  font-family: Georgia, "Times New Roman", serif;
-  font-weight: 400;
-}
-
-.interests-heading > p {
-  max-width: 350px;
-  margin: 0 0 3px;
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.7;
-}
-
-.interest-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-}
-
-.interest-card {
-  min-height: 146px;
-  padding: 19px;
-  border: 1px solid #dce8f1;
-  border-radius: 9px;
-  background: #fff;
-  transition: transform .25s, border-color .25s, box-shadow .25s;
-}
-
-.interest-card:hover {
-  transform: translateY(-4px);
-  border-color: #efaaa2;
-  box-shadow: 0 12px 24px #24486a12;
-}
-
-.interest-number {
-  color: var(--accent);
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: .12em;
-}
-
-.interest-card h3 {
-  margin: 18px 0 8px;
-  color: var(--ink);
-  font-size: 13px;
-  letter-spacing: -.02em;
-}
-
-.interest-card p {
-  margin: 0;
-  color: var(--muted);
-  font-size: 11px;
-  line-height: 1.65;
-}
-
-.interest-card-note {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  background: #fff0ed;
-  border-color: #f6d2cd;
-}
-
-.interest-card-note .java-mascot {
-  flex: 0 0 44px;
-}
-
 .projects-section {
   background: #edf5fb;
 }
@@ -278,29 +186,14 @@ a:focus-visible {
 }
 
 @media (max-width: 760px) {
-  .interests {
-    margin-top: 54px;
-    padding: 26px 20px;
+  .project-stories {
+    padding: 68px 0;
   }
 
-  .interests-heading {
-    align-items: start;
+  .stories-heading {
+    align-items: flex-start;
     flex-direction: column;
     gap: 12px;
-  }
-
-  .interests-heading h2 {
-    font-size: 34px;
-  }
-
-  .interest-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 480px) {
-  .interest-grid {
-    grid-template-columns: 1fr;
   }
 }
 
@@ -1749,6 +1642,304 @@ a:focus-visible {
 
 @media (prefers-reduced-motion:reduce) {
   .button-dark:before {
+    display: none;
+  }
+}
+
+/* Histórias curtas mostram contexto, avanço e prática de cada projeto. */
+.project-stories {
+  padding: 94px 0 102px;
+  background: #fff;
+}
+
+.stories-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 30px;
+  margin-bottom: 34px;
+}
+
+.stories-heading h2 {
+  margin: 16px 0 0;
+  font-size: clamp(38px, 5vw, 52px);
+  line-height: 1.05;
+  letter-spacing: -.06em;
+}
+
+.stories-heading h2 em {
+  color: var(--accent);
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+}
+
+.stories-heading > p {
+  max-width: 390px;
+  margin: 0 0 4px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.75;
+}
+
+.story-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.story-card {
+  padding: 25px;
+  border: 1px solid #d9e5ef;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #fff, #f6faff);
+  box-shadow: 0 8px 24px #19385808;
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+
+.story-card:hover {
+  transform: translateY(-4px);
+  border-color: #eea29a;
+  box-shadow: 0 16px 32px #19385812;
+}
+
+.story-card-top > span {
+  color: #6383a1;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.story-card h3 {
+  margin: 9px 0 22px;
+  color: var(--ink);
+  font-size: 21px;
+  letter-spacing: -.04em;
+}
+
+.story-card > p {
+  margin: 0 0 16px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.story-card > p strong,
+.story-concepts > strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--ink);
+  font-size: 10px;
+  letter-spacing: .025em;
+}
+
+.story-concepts {
+  padding-top: 15px;
+  border-top: 1px solid #dce7f0;
+}
+
+.story-concepts .tags {
+  margin-top: 9px;
+}
+
+/* Tilt Card acompanha o ponteiro sem bloquear os links do projeto. */
+.tilt-card {
+  position: relative;
+  transform: perspective(var(--tilt-perspective))
+    rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) scale(var(--tilt-scale));
+  transform-style: preserve-3d;
+  transition: transform .2s ease-out;
+  will-change: transform;
+}
+
+.spring-bank-tilt {
+  border-radius: 5px;
+  isolation: isolate;
+}
+
+.tilt-spotlight {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  opacity: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at var(--spot-x) var(--spot-y),
+    rgb(255 255 255 / 27%),
+    transparent 42%
+  );
+  transition: opacity .28s ease;
+}
+
+.tilt-card:hover > .tilt-spotlight {
+  opacity: 1;
+}
+
+.spring-bank-tilt .project-card {
+  position: relative;
+  z-index: 1;
+}
+
+/* Efeitos de texto inspirados nos componentes de animação Spell UI. */
+.spell-words,
+.spell-slide {
+  display: inline;
+}
+
+.spell-word {
+  display: inline-block;
+  white-space: pre;
+}
+
+.spell-shimmer {
+  display: inline-block;
+  background-image: linear-gradient(
+    105deg,
+    currentColor 0%,
+    currentColor 35%,
+    rgb(255 255 255 / 93%) 50%,
+    currentColor 65%,
+    currentColor 100%
+  );
+  background-size: 240% 100%;
+  background-position-x: -120%;
+  background-repeat: no-repeat;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.spell-highlight {
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
+}
+
+.spell-highlight-bar {
+  position: absolute;
+  z-index: -1;
+  right: -.04em;
+  bottom: .08em;
+  left: -.04em;
+  height: .26em;
+  background: #f3aaa1;
+  transform-origin: left center;
+}
+
+.spell-slide-word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Contraste e foco deixam as ações principais mais fáceis de localizar. */
+.resume-links a {
+  border-color: #b9ccdc;
+  background: #f5f9fc;
+  color: #17324f;
+  font-weight: 700;
+}
+
+.resume-links a:hover {
+  border-color: var(--accent);
+  background: #fff0ed;
+  color: #a83f37;
+}
+
+.button-dark {
+  border-color: #df655b;
+  background: #e96d63;
+  color: #fff;
+  box-shadow: 0 9px 20px #d9645b35;
+}
+
+.button-dark:hover {
+  background: #d95b52;
+  box-shadow: 0 12px 24px #d9645b45;
+}
+
+.repo-link {
+  border-color: #b7cadd;
+  background: #edf5fb;
+  color: #173b5c;
+}
+
+.repo-link:hover {
+  border-color: #e96d63;
+  background: #fff0ed;
+  color: #a83f37;
+}
+
+.contact-link {
+  border-color: #c5d6e4;
+  background: #fff;
+}
+
+.contact-link:hover {
+  border-color: #ef958a;
+  background: #fff8f6;
+}
+
+.mobile-contact {
+  background: #173b5c;
+  color: #fff;
+}
+
+.projects-section {
+  background: linear-gradient(145deg, #edf5fb 0%, #e7f0f8 100%);
+}
+
+.contact-section {
+  background: linear-gradient(115deg, #edf5fb 0%, #e5eff7 58%, #fff0ed 100%);
+}
+
+@media (max-width: 760px) {
+  .stories-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .story-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .project-stories {
+    padding: 64px 0 70px;
+  }
+
+  .story-card {
+    padding: 21px 18px;
+  }
+
+  .stories-heading h2 {
+    font-size: 39px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tilt-card {
+    transform: none;
+    transition: none;
+    will-change: auto;
+  }
+
+  .tilt-spotlight {
     display: none;
   }
 }

@@ -1,4 +1,11 @@
 import { projects } from './projects.js'
+import { TiltCard } from './components/TiltCard.jsx'
+import {
+  HighlightedText,
+  ShimmerText,
+  SlideUpText,
+  WordsStagger,
+} from './components/SpellText.jsx'
 
 /** Exibe ícones SVG locais sem depender de fontes externas. */
 function Icon({ name, size = 16 }) {
@@ -81,7 +88,7 @@ function JavaMascot() {
 
 /** Mostra um projeto; os dados e o link ficam em src/projects.js. */
 function ProjectCard({ project }) {
-  return (
+  const card = (
     <article className="project-card group">
       <a
         className={`project-art art-${project.theme}`}
@@ -170,6 +177,21 @@ function ProjectCard({ project }) {
       </div>
     </article>
   )
+
+  if (project.title === 'Spring Bank') {
+    return (
+      <TiltCard
+        className="spring-bank-tilt"
+        tiltLimit={7}
+        scale={1.018}
+        perspective={1200}
+      >
+        {card}
+      </TiltCard>
+    )
+  }
+
+  return card
 }
 
 /** Reúne os perfis sociais e o e-mail em links fáceis de identificar. */
@@ -225,7 +247,7 @@ export default function Portfolio() {
 
           <div className="nav-links">
             <a href="#projetos">Projetos</a>
-            <a href="#interesses">Interesses</a>
+            <a href="#bastidores">Bastidores</a>
             <a href="#sobre">Sobre</a>
             <a href="#contato">Contato</a>
           </div>
@@ -252,7 +274,12 @@ export default function Portfolio() {
               <span className="live-dot" />
               Java / Spring / PostgreSQL | Backend &amp; APIs
             </div>
-            <h1>Construindo o que<br />acontece <em>por trás.</em></h1>
+            <h1>
+              <WordsStagger delay={0.12}>Construindo o que</WordsStagger>
+              <br />
+              <SlideUpText delay={0.4}>acontece</SlideUpText>{' '}
+              <em><ShimmerText delay={1.1}>por trás.</ShimmerText></em>
+            </h1>
             <p className="hero-description">
               Sou João Pedro, estudante e desenvolvedor com foco em backend,
               Java e Spring. Gosto de transformar ideias em soluções claras,
@@ -300,7 +327,10 @@ export default function Portfolio() {
                 <div className="eyebrow section-eyebrow">
                   PROJETOS PESSOAIS E ACADÊMICOS <span>— 04 PROJETOS</span>
                 </div>
-                <h2>Projetos em <em>movimento.</em></h2>
+                <h2>
+                  Projetos em{' '}
+                  <em><HighlightedText>movimento.</HighlightedText></em>
+                </h2>
               </div>
               <p>Ideias em construção e entregas<br />que já ganharam vida.</p>
             </div>
@@ -316,49 +346,46 @@ export default function Portfolio() {
               <span>Mais a caminho <span className="foot-arrow">↗</span></span>
             </div>
 
-            <section className="interests" id="interesses" aria-labelledby="interests-title">
-              <div className="interests-heading">
-                <div>
-                  <div className="eyebrow section-eyebrow">PRÓXIMOS PASSOS</div>
-                  <h2 id="interests-title">Áreas de <em>interesse.</em></h2>
-                </div>
-                <p>
-                  Temas que estou explorando para fortalecer minha base e
-                  construir serviços cada vez melhores.
-                </p>
+          </div>
+        </section>
+
+        <section className="project-stories" id="bastidores" aria-labelledby="stories-title">
+          <div className="shell">
+            <div className="stories-heading">
+              <div>
+                <div className="eyebrow section-eyebrow">IDEIA, DESAFIO E PRÁTICA</div>
+                <h2 id="stories-title">
+                  Por trás de cada{' '}
+                  <em><ShimmerText delay={0.8}>projeto.</ShimmerText></em>
+                </h2>
               </div>
-              <div className="interest-grid">
-                <article className="interest-card">
-                  <span className="interest-number">01</span>
-                  <h3>APIs REST e integração</h3>
-                  <p>Contratos, comunicação entre serviços e desenho de APIs claras.</p>
+              <p>
+                O que cada projeto propõe, os desafios que aborda e os conceitos
+                que estou colocando em prática.
+              </p>
+            </div>
+
+            <div className="story-grid">
+              {projects.map((project) => (
+                <article className="story-card" key={project.number}>
+                  <div className="story-card-top">
+                    <span>{project.number} / {project.category}</span>
+                    <h3>{project.title}</h3>
+                  </div>
+                  <p><strong>Ideia</strong>{project.idea}</p>
+                  <p><strong>Problema trabalhado</strong>{project.challenge}</p>
+                  <p><strong>Resultado atual</strong>{project.result}</p>
+                  <div className="story-concepts">
+                    <strong>Conceitos praticados</strong>
+                    <div className="tags">
+                      {project.practiced.map((concept) => (
+                        <span key={concept}>{concept}</span>
+                      ))}
+                    </div>
+                  </div>
                 </article>
-                <article className="interest-card">
-                  <span className="interest-number">02</span>
-                  <h3>Spring e arquitetura backend</h3>
-                  <p>Organização de aplicações Java, regras de negócio e boas práticas.</p>
-                </article>
-                <article className="interest-card">
-                  <span className="interest-number">03</span>
-                  <h3>Dados e persistência</h3>
-                  <p>Modelagem relacional, SQL e uso de PostgreSQL em aplicações.</p>
-                </article>
-                <article className="interest-card">
-                  <span className="interest-number">04</span>
-                  <h3>Testes e qualidade</h3>
-                  <p>Testes automatizados e validações para entregar software confiável.</p>
-                </article>
-                <article className="interest-card">
-                  <span className="interest-number">05</span>
-                  <h3>Cloud e containers</h3>
-                  <p>Fundamentos de AWS e Docker para executar e publicar aplicações.</p>
-                </article>
-                <article className="interest-card interest-card-note">
-                  <JavaMascot />
-                  <p>Aprender, praticar e evoluir um projeto de cada vez.</p>
-                </article>
-              </div>
-            </section>
+              ))}
+            </div>
           </div>
         </section>
 
@@ -366,7 +393,11 @@ export default function Portfolio() {
           <div className="shell about-grid">
             <div>
               <div className="eyebrow section-eyebrow">UM POUCO SOBRE MIM</div>
-              <h2>Menos ruído.<br /><em>Mais intenção.</em></h2>
+              <h2>
+                <WordsStagger delay={0.08}>Menos ruído.</WordsStagger>
+                <br />
+                <em><SlideUpText delay={0.45}>Mais intenção.</SlideUpText></em>
+              </h2>
             </div>
 
             <div className="about-copy">
@@ -396,7 +427,11 @@ export default function Portfolio() {
           <div className="shell contact-inner">
             <div>
               <div className="eyebrow section-eyebrow">VAMOS CONVERSAR?</div>
-              <h2>Uma boa ideia começa<br />com um <em>olá.</em></h2>
+              <h2>
+                <SlideUpText delay={0.1}>Uma boa ideia começa</SlideUpText>
+                <br />
+                com um <em><HighlightedText delay={0.65}>olá.</HighlightedText></em>
+              </h2>
               <p className="contact-intro">Escolha por onde prefere falar comigo.</p>
             </div>
             <ContactLinks />
