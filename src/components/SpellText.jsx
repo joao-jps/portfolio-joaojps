@@ -36,7 +36,7 @@ export function ShimmerText({ children, className = '', delay = 1 }) {
 
   return (
     <motion.span
-      className={`spell-shimmer ${className}`}
+      className={`spell-shimmer ${reduceMotion ? 'spell-shimmer-static' : ''} ${className}`}
       animate={reduceMotion ? undefined : { backgroundPositionX: ['-120%', '220%'] }}
       transition={{
         duration: 2.4,

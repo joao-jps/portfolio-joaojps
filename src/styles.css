@@ -1810,6 +1810,12 @@ a:focus-visible {
   -webkit-text-fill-color: transparent;
 }
 
+.spell-shimmer-static {
+  background: none;
+  color: inherit;
+  -webkit-text-fill-color: currentColor;
+}
+
 .spell-highlight {
   position: relative;
   display: inline-block;
@@ -1941,5 +1947,290 @@ a:focus-visible {
 
   .tilt-spotlight {
     display: none;
+  }
+}
+
+/* Tipografia ampliada para facilitar a leitura em cada seção. */
+body {
+  font-size: 16px;
+}
+
+.wordmark {
+  font-size: 15px;
+}
+
+.wordmark small {
+  font-size: 9px;
+}
+
+.nav-links a {
+  font-size: 14px;
+}
+
+.eyebrow {
+  font-size: 11px;
+}
+
+.hero h1 {
+  font-size: clamp(58px, 7.4vw, 96px);
+}
+
+.hero-description {
+  max-width: 560px;
+  font-size: 17px;
+  line-height: 1.75;
+}
+
+.button,
+.text-link {
+  font-size: 14px;
+}
+
+.portrait-name {
+  font-size: 22px;
+}
+
+.side-caption {
+  font-size: 10px;
+}
+
+.hero-side p {
+  font-size: 17px;
+}
+
+.section-head h2,
+.about-grid h2 {
+  font-size: clamp(52px, 5vw, 64px);
+}
+
+.section-head > p {
+  font-size: 14px;
+}
+
+.art-top {
+  font-size: 10px;
+}
+
+.project-heading h3 {
+  font-size: 20px;
+}
+
+.status {
+  font-size: 10px;
+}
+
+.project-info > p,
+.about-copy > p {
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.tags span {
+  font-size: 10px;
+}
+
+.repo-link {
+  font-size: 12px;
+}
+
+.project-foot {
+  font-size: 11px;
+}
+
+.story-card-top > span {
+  font-size: 11px;
+}
+
+.story-card > p {
+  font-size: 14px;
+}
+
+.story-card > p strong,
+.story-concepts > strong {
+  font-size: 12px;
+}
+
+.about-note {
+  font-size: 13px;
+}
+
+.contact-inner h2 {
+  font-size: clamp(54px, 5.3vw, 64px);
+}
+
+.contact-intro {
+  font-size: 15px;
+}
+
+.contact-link > span {
+  font-size: 14px;
+}
+
+.contact-link small {
+  font-size: 9px;
+}
+
+.contact-address {
+  font-size: 11px;
+}
+
+.footer {
+  font-size: 11px;
+}
+
+/* Downloads em destaque logo após o hero, em português e inglês. */
+.resume-downloads {
+  padding: 42px 0;
+  border-top: 1px solid #d9e5ef;
+  border-bottom: 1px solid #d9e5ef;
+  background: linear-gradient(110deg, #f3f8fc, #fff 72%);
+}
+
+.resume-downloads-inner {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(400px, 1.1fr);
+  align-items: center;
+  gap: 40px;
+}
+
+.resume-downloads-copy h2 {
+  max-width: 470px;
+  margin: 12px 0 8px;
+  color: var(--ink);
+  font-size: clamp(25px, 3vw, 34px);
+  line-height: 1.16;
+  letter-spacing: -.045em;
+}
+
+.resume-downloads-copy p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.resume-downloads-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.resume-download {
+  min-height: 88px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px;
+  border: 2px solid #bfd1df;
+  border-radius: 12px;
+  background: #fff;
+  color: #173b5c;
+  box-shadow: 0 6px 18px #1839570c;
+  transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+}
+
+.resume-download:hover {
+  transform: translateY(-3px);
+  border-color: #e96d63;
+  box-shadow: 0 12px 24px #18395718;
+}
+
+.resume-download:focus-visible {
+  outline: 3px solid #ef786d;
+  outline-offset: 3px;
+}
+
+.resume-download > span {
+  display: grid;
+  gap: 6px;
+}
+
+.resume-download strong {
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.resume-download small {
+  color: #637b92;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .1em;
+}
+
+.resume-download > svg {
+  flex: none;
+  color: #df655b;
+}
+
+.resume-download-primary {
+  border-color: #e96d63;
+  background: #fff5f3;
+}
+
+@media (max-width: 900px) {
+  .resume-downloads-inner {
+    grid-template-columns: 1fr;
+    gap: 23px;
+  }
+}
+
+@media (max-width: 760px) {
+  .hero h1 {
+    font-size: clamp(52px, 10vw, 74px);
+  }
+
+  .hero-description {
+    font-size: 16px;
+  }
+
+  .section-head h2,
+  .about-grid h2 {
+    font-size: 52px;
+  }
+
+  .contact-inner h2 {
+    font-size: 54px;
+  }
+}
+
+@media (max-width: 560px) {
+  .resume-downloads {
+    padding: 32px 0;
+  }
+
+  .resume-downloads-inner {
+    gap: 19px;
+  }
+
+  .resume-downloads-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .resume-download {
+    min-height: 76px;
+  }
+
+  .resume-download strong {
+    font-size: 15px;
+  }
+
+  .hero h1 {
+    font-size: clamp(42px, 12vw, 58px);
+  }
+
+  .hero-description,
+  .about-copy > p {
+    font-size: 15px;
+  }
+
+  .section-head h2,
+  .about-grid h2,
+  .contact-inner h2 {
+    font-size: 44px;
+  }
+
+  .story-card > p {
+    font-size: 14px;
   }
 }

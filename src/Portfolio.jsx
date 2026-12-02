@@ -252,16 +252,11 @@ export default function Portfolio() {
             <a href="#contato">Contato</a>
           </div>
 
-          <div className="resume-links">
-            <a href="/cv/resume-jpss.pdf" download>
-              Resume <Icon name="down" size={13} />
-            </a>
-            <a href="/cv/cv-jps.pdf" download>
-              CV <Icon name="down" size={13} />
-            </a>
-          </div>
-
-          <a className="mobile-contact" href="#contato" aria-label="Ver contatos">
+          <a
+            className="mobile-contact"
+            href="#contato"
+            aria-label="Ver contatos"
+          >
             <Icon name="right" size={19} />
           </a>
         </nav>
@@ -320,6 +315,47 @@ export default function Portfolio() {
           </a>
         </section>
 
+        {/* Downloads ficam logo após a apresentação para serem encontrados rápido. */}
+        <section
+          className="resume-downloads"
+          aria-labelledby="resume-downloads-title"
+        >
+          <div className="shell resume-downloads-inner">
+            <div className="resume-downloads-copy">
+              <div className="eyebrow section-eyebrow">CURRÍCULOS</div>
+              <h2 id="resume-downloads-title">
+                Vamos conversar sobre uma oportunidade?
+              </h2>
+              <p>Baixe a versão que preferir e conheça minha trajetória.</p>
+            </div>
+
+            <div className="resume-downloads-actions">
+              <a
+                className="resume-download resume-download-primary"
+                href="/cv/cv-jps.pdf"
+                download
+              >
+                <span>
+                  <strong>Baixar currículo em português</strong>
+                  <small>CV · PDF</small>
+                </span>
+                <Icon name="down" size={20} />
+              </a>
+              <a
+                className="resume-download"
+                href="/cv/resume-jpss.pdf"
+                download
+              >
+                <span>
+                  <strong>Download résumé in English</strong>
+                  <small>RESUME · PDF</small>
+                </span>
+                <Icon name="down" size={20} />
+              </a>
+            </div>
+          </div>
+        </section>
+
         <section className="projects-section" id="projetos">
           <div className="shell">
             <div className="section-head">
@@ -372,9 +408,18 @@ export default function Portfolio() {
                     <span>{project.number} / {project.category}</span>
                     <h3>{project.title}</h3>
                   </div>
-                  <p><strong>Ideia</strong>{project.idea}</p>
-                  <p><strong>Problema trabalhado</strong>{project.challenge}</p>
-                  <p><strong>Resultado atual</strong>{project.result}</p>
+                  <p>
+                    <strong>Ideia</strong>
+                    {project.idea}
+                  </p>
+                  <p>
+                    <strong>Problema trabalhado</strong>
+                    {project.challenge}
+                  </p>
+                  <p>
+                    <strong>Resultado atual</strong>
+                    {project.result}
+                  </p>
                   <div className="story-concepts">
                     <strong>Conceitos praticados</strong>
                     <div className="tags">
@@ -445,10 +490,20 @@ export default function Portfolio() {
         </a>
         <span>João Pedro De Souza · 2026</span>
         <div className="footer-socials">
-          <a href="https://github.com/joao-jps" target="_blank" rel="noreferrer" aria-label="GitHub">
+          <a
+            href="https://github.com/joao-jps"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="GitHub"
+          >
             <Icon name="github" size={17} />
           </a>
-          <a href="https://www.linkedin.com/in/joaojps/" target="_blank" rel="noreferrer" aria-label="LinkedIn">
+          <a
+            href="https://www.linkedin.com/in/joaojps/"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="LinkedIn"
+          >
             <Icon name="linkedin" size={17} />
           </a>
           <a href="mailto:jujpsouza@gmail.com" aria-label="E-mail">
